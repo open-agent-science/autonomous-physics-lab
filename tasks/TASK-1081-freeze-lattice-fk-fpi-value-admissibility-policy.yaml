@@ -1,7 +1,7 @@
 id: TASK-1081
 title: "Freeze f_K/f_pi value and uncertainty source admissibility"
 type: scientific_benchmark_planning
-status: READY
+status: REVIEW_READY
 closeout: review
 closeout_review_reason: "This task controls the first possible numeric Lattice-QCD intake; closeout must verify source rights, observable semantics, and that no values were copied or compared."
 difficulty: high
