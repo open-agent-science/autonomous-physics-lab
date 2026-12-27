@@ -146,7 +146,9 @@ datasets:
       rows and frozen holdout manifest are committed under CC BY 4.0 with
       attribution; each value-bearing file carries a sibling *.license.yaml
       redistribution marker. The illustrative *.sample.yaml artifacts remain for
-      quick inspection. The raw debs.dat ASCII table is still not committed
+      quick inspection. TASK-1099 groups only identities and links the two
+      HD name equivalences cited in the TASK-0939 paper preflight.
+      The raw debs.dat ASCII table is still not committed
       (Route 2: metadata-only checksum pinning).
     evidence: >
       DEBCat maintainer Dr John Southworth granted explicit CC BY 4.0
@@ -162,6 +164,7 @@ datasets:
       - data/textbook_formula_audit/stellar_ml/debcat_holdout_manifest.sample.yaml
       - data/textbook_formula_audit/stellar_ml/debcat_component_rows.yaml
       - data/textbook_formula_audit/stellar_ml/debcat_holdout_manifest.yaml
+      - data/textbook_formula_audit/stellar_ml/debcat_exclusion_universe.json
 
   - id: simbad-chara-alias-audit
     source: "SIMBAD astronomical database (CDS, Strasbourg)"

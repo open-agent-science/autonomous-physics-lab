@@ -1,7 +1,7 @@
 id: TASK-1099
 title: "Freeze the DEBCat exclusion universe for a future Gaia reveal"
 type: scientific_benchmark_planning
-status: READY
+status: REVIEW_READY
 closeout: review
 closeout_review_reason: "This task freezes the training-source leakage boundary for a future prospective reveal; closeout must verify complete RESULT-0022 lineage, identity-only content, ambiguity stops, and zero Gaia value access."
 difficulty: medium
