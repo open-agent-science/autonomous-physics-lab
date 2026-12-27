@@ -1,0 +1,53 @@
+id: TASK-1107
+title: Verify MD-0002 split wins and benchmark verdict before reporting success
+type: scientific_validation
+status: READY
+difficulty: medium
+priority: high
+
+strategy_alignment:
+  - "Preserve the reproducibility of the published MD-0002 benchmark."
+  - "Keep reported win counts and validation verdicts tied to the frozen split evidence."
+
+input:
+  mode: workflow
+  related_domain: materials_science
+  related_objects:
+    - "physics_lab/engines/materials_md0002_baseline.py"
+    - "physics_lab/engines/materials_md0002_formation_energy_result.py"
+    - "physics_lab/workflows/materials_md0002_formation_energy.py"
+    - "results/EXP-0014/RUN-0001/result.yaml"
+  planning_context: >
+    GitHub PR #1692 documents an adapter that substitutes the number of
+    evaluated splits for the nested cation-pair win count. The published
+    MD-0002 case has five genuine wins. Use the synthetic negative control in
+    the proposal to distinguish trials from wins and to exercise the workflow
+    before serialization.
+
+requirements:
+  - "Derive the win count from unique expected seeds and their winners and verify it against the benchmark's nested count. Stop on absent, duplicate, unexpected, or contradictory evidence."
+  - "Check the selected baseline, split decision, promotion gates, and benchmark verdict before emitting a passing payload. Preserve the frozen threshold and margin rules. Stop before writing a passing output when any prerequisite fails."
+  - "Use verified counts and verdicts in both rendered summaries and serialized metrics. Cover zero, partial, and full wins, including a legitimate four-of-five case, as well as a failed promotion gate and inconsistent evidence."
+  - "Use the pinned published positive case and offline synthetic fixtures. Stop for review if the positive replay changes recorded metrics or scientific content. Leave canonical artifacts, frozen data, splits, seeds, and comparison models untouched."
+
+accepted_outputs:
+  - "A focused adapter and workflow guard with deterministic regressions that fail on the original reporting behavior."
+  - "Verification that the historical positive case retains its recorded metrics and that the negative control cannot produce a passing payload."
+
+result_artifact_policy:
+  required: false
+  reason: "Reporting validation only. No score, review-tier change, or scientific claim is published."
+  evidence:
+    - "results/EXP-0014/RUN-0001/result.yaml"
+
+validation:
+  commands:
+    - "python3 -m pytest -n0 tests/test_materials_md0002_baseline.py tests/test_materials_md0002_formation_energy_result.py"
+    - "python3 -m physics_lab.cli validate-repo . --strict --fail-on-warnings"
+    - "git diff --check"
+
+can_be_done_by:
+  - human
+  - codex
+  - claude_code
+  - llm_agent
