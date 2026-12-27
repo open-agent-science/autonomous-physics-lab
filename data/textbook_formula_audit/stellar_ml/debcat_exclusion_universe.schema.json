@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TASK-1099 DEBCat exclusion universe v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "result", "source_snapshot_sha256", "sources", "systems"],
+  "properties": {
+    "version": {"const": "TASK-1099/v1"},
+    "result": {"const": "RESULT-0022"},
+    "source_snapshot_sha256": {"$ref": "#/$defs/hash"},
+    "sources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rows", "roster", "paper"],
+      "properties": {
+        "rows": {"$ref": "#/$defs/source"},
+        "roster": {"$ref": "#/$defs/source"},
+        "paper": {"$ref": "#/$defs/source"}
+      }
+    },
+    "systems": {
+      "type": "array", "minItems": 373, "maxItems": 373,
+      "items": {"$ref": "#/$defs/system"}
+    }
+  },
+  "$defs": {
+    "hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "pattern": "^(data|docs)/[a-zA-Z0-9_./-]+$"},
+        "sha256": {"$ref": "#/$defs/hash"}
+      }
+    },
+    "pair": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["C1", "C2"],
+      "properties": {
+        "C1": {"type": "string", "pattern": "^DEBCAT-[a-zA-Z0-9_+.-]+-C1$"},
+        "C2": {"type": "string", "pattern": "^DEBCAT-[a-zA-Z0-9_+.-]+-C2$"}
+      }
+    },
+    "system": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["system_id", "aliases", "pairs", "coordinates", "reference_epoch", "status", "evidence"],
+      "properties": {
+        "system_id": {"type": "string", "pattern": "^[a-zA-Z0-9_+.-]+$"},
+        "aliases": {
+          "type": "array", "minItems": 1, "maxItems": 2, "uniqueItems": true,
+          "items": {"type": "string", "pattern": "^[A-Z0-9+.-]+$"}
+        },
+        "pairs": {
+          "type": "array", "minItems": 1, "maxItems": 2, "uniqueItems": true,
+          "items": {"$ref": "#/$defs/pair"}
+        },
+        "coordinates": {"type": "null"},
+        "reference_epoch": {"type": "null"},
+        "status": {"enum": ["SINGLE_SOURCE_KEY", "AMBIGUOUS_IDENTITY"]},
+        "evidence": {"enum": [["rows", "roster"], ["rows", "roster", "paper"]]}
+      },
+      "if": {"properties": {"status": {"const": "AMBIGUOUS_IDENTITY"}}},
+      "then": {"properties": {"pairs": {"minItems": 2}}},
+      "else": {"properties": {"pairs": {"maxItems": 1}}}
+    }
+  }
+}
