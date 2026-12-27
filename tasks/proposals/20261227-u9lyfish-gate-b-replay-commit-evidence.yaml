@@ -1,0 +1,63 @@
+proposal_id: 20261227-u9lyfish-gate-b-replay-commit-evidence
+title: Report which Git revision Gate B actually replayed
+status: PROPOSED
+type: maintainer_workflow
+priority: medium
+proposed_by:
+  contributor_id: u9lyfish
+  agent_id: codex
+strategy_alignment:
+  - "Let reviewers distinguish agreement on the current checkout from reproduction at the declared code revision."
+  - "Preserve the Gate B command allowlist, input hashes, numerical criteria and human-independence policy."
+summary: >
+  Add a read-only revision diagnostic to the Gate B replay report. Record the
+  declared commit and observed execution checkout, and report whether the
+  recorded example and code reference exist in the declared Git tree.
+rationale: >
+  At 60f47e5ff7dae4035a8431448601fd60087b2062, the RESULT-0023 helper passed
+  all 27 numeric comparisons. Its generated result records the checkout SHA.
+  The published git_commit 5ca72e2a363607bd73fd53d66b29c016e5cbb05a contains
+  neither the example in the recorded command nor the cited engine. Both
+  paths exist at the workflow packaging merge 120a2e6519a1589fae5f367c4dfc55f4a0e27f6b.
+  RESULT-0022 exhibits the same missing-path pattern at its declared
+  7d439382643fbe45729d254431184f5a86cdfe1b. Both paths exist at the
+  RESULT-0031 pin 922dd4cb41e81508b47e6e453dac62f9c8538a0b. A metric match
+  alone leaves the revision question open. This proposal concerns reporting
+  across workflows and respects the decision to keep FIRAS as calibration
+  memory without a new scientific task.
+input:
+  mode: planning_only
+  related_domain: result_promotion_protocol
+  related_objects:
+    - docs/result-promotion-protocol.md
+    - docs/reviews/maintainer-decision-day-2026-07-02.md
+    - physics_lab/registry/agent_replay_validation.py
+    - scripts/apl_validate_agent_published_result.py
+    - tests/test_agent_replay_validation.py
+    - results/EXP-0016/RUN-0001/result.yaml
+    - results/EXP-0015/RUN-0001/result.yaml
+    - results/EXP-0023/RUN-0001/result.yaml
+  planning_context: >
+    The helper verifies archived input hashes and executes an allowed command
+    in the supplied checkout. Report the scope of this evidence to reviewers.
+    Existing result records can retain their original publication history.
+requirements:
+  - "Record the declared revision, observed checkout HEAD, tracked changes and generated result revision when available. Flag disagreement. Dry-run comparison must not imply a locally observed execution."
+  - "Use local Git tree metadata for the validated relative config and code paths. Separate missing history, missing paths, paths present, dirty or unknown state and clean matching checkout. Presence alone cannot establish an exact replay."
+  - "Use only validated commit IDs and repository-relative paths. Keep the probe read-only and offline. Do not fetch, switch revisions, execute archived code, expand allowed commands or print private filesystem paths."
+  - "Keep archive integrity and numerical agreement visible separately. Preserve all current failures and tolerances. Do not assert regenerated input equality based on the archived hash check."
+  - "Cover both matching and mismatched revisions, missing objects, missing references, dirty trees, dry runs and non-Git fixtures with small synthetic tests."
+  - "Leave scientific outputs, historical replay records, review tiers, claims, knowledge, predictions and leaderboard state untouched. Any policy change to pass criteria requires separate maintainer approval."
+accepted_outputs:
+  - "One focused Gate B report diagnostic, visible in JSON and human-readable output."
+  - "Offline synthetic tests and a short explanation of the scope of revision evidence."
+  - "Maintainer decision on separate policy follow-up, if needed. No new FIRAS benchmark or campaign action."
+validation:
+  commands:
+    - "python3 -m pytest -n0 tests/test_agent_replay_validation.py tests/test_docs_links.py"
+    - "python3 -m physics_lab.cli validate-repo . --strict --fail-on-warnings"
+    - "git diff --check"
+promotion:
+  canonical_task_id: null
+  decision: pending
+  notes: "Proposal only. No canonical task ID requested or reserved."
