@@ -7,6 +7,7 @@
 ## READY
 
 - `TASK-1092` - Synchronize campaign state after the July terminal gates (`documentation`, priority `high`, difficulty `medium`, domain `campaign_portfolio`)
+- `TASK-1108` - Report the observed checkout and declared revision in Gate B replays (`maintainer_workflow`, priority `medium`, difficulty `medium`, domain `result_promotion_protocol`)
 
 ## IN_PROGRESS
 

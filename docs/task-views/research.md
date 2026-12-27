@@ -9,6 +9,7 @@
 - `TASK-1081` - Freeze f_K/f_pi value and uncertainty source admissibility (`scientific_benchmark_planning`, priority `high`, difficulty `high`, domain `lattice_qcd`)
 - `TASK-1082` - Retry the external dimensional benchmark freeze with a clean curator (`scientific_benchmark_planning`, priority `high`, difficulty `high`, domain `physics_validation`)
 - `TASK-1089` - Replay RESULT-0031 after publisher-provenance repair (`scientific_replay_validation`, priority `high`, difficulty `medium`, domain `stellar_astrophysics`)
+- `TASK-1107` - Verify MD-0002 split wins and benchmark verdict before reporting success (`scientific_validation`, priority `high`, difficulty `medium`, domain `materials_science`)
 
 ## IN_PROGRESS
 
