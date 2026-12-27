@@ -1,0 +1,70 @@
+proposal_id: 20261227-u9lyfish-md0002-split-verification
+title: Verify MD-0002 split wins before reporting a passing result
+status: PROPOSED
+type: scientific_validation
+priority: medium
+proposed_by:
+  contributor_id: u9lyfish
+  agent_id: codex
+strategy_alignment:
+  - "Keep the published MD-0002 benchmark reproducible and preserve genuine negative or inconclusive outcomes."
+  - "Ensure the reported win count, verification text and verdict follow the same frozen split evidence."
+summary: >
+  Check the MD-0002 formation-energy result adapter against the benchmark's
+  per-seed winners, nested win count and promotion decision before emitting
+  a passing result. Add offline positive and negative regression fixtures.
+rationale: >
+  At 60f47e5ff7dae4035a8431448601fd60087b2062, a separate implementation
+  using the dataset-md0002-v0.1.0 Git release reproduced the five primary
+  MAEs, 25 seeded-split MAEs and ten shuffled-control MAEs at six decimals.
+  The cation-pair model really won all five seeded splits. However,
+  compute_result_metrics looks for two top-level counters absent from the
+  benchmark response and falls back to the number of scores. The count
+  lives at split_sensitivity.per_baseline.cation_pair_mean.seed_win_count.
+  The workflow also unconditionally describes five wins and a passing check.
+  In a synthetic reporting test the actual pair count was zero, the only
+  failed promotion gate was split_robust and the benchmark decision was
+  INCONCLUSIVE. The adapter reported five wins and the intercepted workflow
+  payload still said PASS and VALID_IN_RANGE. This is a counterexample at
+  the reporting boundary. It leaves the historical scientific result intact.
+input:
+  mode: planning_only
+  related_domain: materials_science
+  related_objects:
+    - physics_lab/engines/materials_md0002_baseline.py
+    - physics_lab/engines/materials_md0002_formation_energy_result.py
+    - physics_lab/workflows/materials_md0002_formation_energy.py
+    - tests/test_materials_md0002_formation_energy_result.py
+    - docs/reviews/materials-md0002-benchmark-control-plan.md
+    - agent_runs/AGENT-RUN-0072/metrics.json
+    - results/EXP-0014/RUN-0001/result.yaml
+  planning_context: >
+    Reproduce the counterexample with six identical blocks of twelve mock
+    observations. Each block has three mock pair labels in the same
+    family bucket, four rows each, ordered (mock, key0), (mock, key1),
+    (mock, key2).
+    Assign the first one, two and three rows respectively to the high structure
+    class. Give that class response 5 and the other class 1. Use four blocks
+    for training, one for validation and one for holdout. Use zero-padded
+    sequential mock IDs and the existing split seeds. Compute the baseline
+    summaries, controls, split sensitivity and promotion gates with the
+    existing helpers. Inject only synthetic inputs at the adapter boundary.
+    Intercept serialization before any result write. The pair beats the
+    global null on the fixed holdout but structure wins all five re-splits.
+requirements:
+  - "Derive wins from the declared seeds and winners. Check the nested count and reject absent, duplicate, unexpected or inconsistent seed evidence. Never default wins to trials."
+  - "Require the expected selected model, split verdict, promotion gates and benchmark verdict to agree before emitting success. Fail closed on unsupported input. Preserve the existing minimum-win and margin rules."
+  - "Use the verified counts in all displayed text and metrics. Exercise zero, partial and full wins, mismatched inputs and a failed promotion gate. Distinguish four wins from five without imposing a new five-win threshold."
+  - "Keep the historical positive case unchanged. Preserve the frozen data, splits, thresholds, comparator family, seeds, review tier and canonical outputs. No model search, external fetch, claim or dataset expansion."
+accepted_outputs:
+  - "A focused adapter and workflow consistency check with deterministic synthetic regressions."
+  - "Confirmation that the pinned positive case retains its recorded metrics and that contradictory input cannot produce a passing report."
+validation:
+  commands:
+    - "python3 -m pytest -n0 tests/test_materials_md0002_baseline.py tests/test_materials_md0002_formation_energy_result.py"
+    - "python3 -m physics_lab.cli validate-repo . --strict --fail-on-warnings"
+    - "git diff --check"
+promotion:
+  canonical_task_id: null
+  decision: pending
+  notes: "Proposal only. Maintainer triage required. No change to RESULT-0021 or any claim."
