@@ -1,7 +1,7 @@
 id: TASK-1089
 title: "Replay RESULT-0031 after publisher-provenance repair"
 type: scientific_replay_validation
-status: READY
+status: REVIEW_READY
 closeout: review
 closeout_review_reason: "This task may upgrade RESULT-0031 to AGENT_VALIDATED and therefore requires identity, exact-metric, and unchanged-verdict review."
 difficulty: medium
