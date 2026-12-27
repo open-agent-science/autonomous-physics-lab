@@ -1,0 +1,429 @@
+task_id: TASK-1081
+campaign_id: lattice-qcd-aggregated-consistency
+source_manifest: data/lattice_qcd/fk_fpi_source_manifest.yaml
+source_manifest_sha256: aa47d4a14dad11468ed9e7789fc72429f916f93ef37d1a7c25a49197b527a60d
+accessed_at: "2026-12-27"
+metadata_only: true
+numeric_activation: false
+flag_as_row: false
+reconstruct_covariance: false
+verdict: PARTIAL_SOURCE_HOLD
+policy:
+  quantity: f_K/f_pi
+  unit: dimensionless
+  candidate: charged_pure_qcd_with_strong_isospin
+  pool_flavor_sectors: false
+  version_priority: >
+    Keep the manifest arXiv version as identity and locator anchor. For
+    expressly paired CC BY editions, use only the identified journal version
+    for possible future intake. Other copies stay on hold. Recheck any drift.
+  uncertainty: >
+    Retain one author-reported total when unambiguous. Preserve its component
+    labels without double counting. Hold asymmetric reports or unclear totals.
+  covariance: >
+    No cross-publication covariance established at the listed locators.
+    Preserve all dependency holds. Internal fit information cannot resolve them.
+  citation: >
+    Retain author list, title, venue, DOI, version, locator and arXiv anchor.
+    Include licence URL, attribution and change notices for licensed copies.
+  redistribution: >
+    Metadata only. No source text, PDF, table, sample file or numeric dataset.
+    APS default and arXiv distribution notices alone supply no project clearance.
+  review: docs/reviews/lattice_qcd/fk-fpi-value-admissibility.md
+sources:
+  - publication_id: pub-fnal-milc-17
+    arxiv: 1712.09262v4
+    doi: 10.1103/PhysRevD.98.074512
+    citation: A. Bazavov et al., Phys. Rev. D 98, 074512 (2018).
+    arxiv_pdf_sha256: 6a2de8c7297d024a81dc4ded3297df6690ad742cfe57ce32250678815d0ea6ef
+    arxiv_locator: p. 40, Sec. VII B, Eq. (7.28)
+    flavor_content: N_f=2+1+1, degenerate light sea quarks plus strange and charm
+    scheme_scale: no renormalization scheme for the dimensionless ratio, f_pi fixes the overall
+      scale and f_p4s transfers relative scales
+    convention: charged
+    isospin_qed: Strong light-mass splitting in QCD with EM-adjusted inputs. Keep the matching
+      prescription. Eq. (7.29) is isosymmetric and (7.30) a shift.
+    normalization: HISQ partially conserved current. Use the pion scale and relative p4s transfer
+      in Sec. IV.
+    uncertainty_components:
+      - statistical
+      - systematic_upper
+      - systematic_lower
+      - pion_PDG_input
+      - conditional_EM_scheme
+    uncertainty_basis: unresolved
+    uncertainty_note: Tables VII and VIII and Sec. VII B. Retain both systematic tails. The
+      bracketed scheme term is conditional. The tables decompose errors and are not extra
+      terms.
+    covariance_class: heavy_mesons_only
+    covariance_scope: Appendix C Tables XV and XVI concern heavy mesons.
+    rights:
+      status: journal_cc_by
+      arxiv_notice: nonexclusive_distribution
+      edition_url: https://journals.aps.org/prd/pdf/10.1103/PhysRevD.98.074512
+      edition_sha256: 3e633bfc014637e0c859b34667e322f948225dcd039f5b3b77c25ea3b4df2ad0
+      edition_locator: p. 26, Eq. (7.28)
+      licence: https://creativecommons.org/licenses/by/4.0/
+      evidence: Journal first page and Crossref version-of-record metadata
+    classification: VALUE_SOURCE_AMBIGUOUS
+    reason: No approved asymmetric total and matching prescription for this use.
+  - publication_id: pub-hpqcd-13a
+    arxiv: 1303.1670v2
+    doi: 10.1103/PhysRevD.88.074504
+    citation: R. J. Dowdall et al., Phys. Rev. D 88, 074504 (2013).
+    arxiv_pdf_sha256: 58edb6278667d0ba3bc88695ce116be3121f819f96682af79f0ce83e4bbd316e
+    arxiv_locator: p. 7, Sec. III, Eq. (18)
+    flavor_content: N_f=2+1+1, degenerate light sea quarks plus strange and charm
+    scheme_scale: no renormalization scheme for the dimensionless ratio, w0 fixes relative
+      spacings and f_pi the absolute scale
+    convention: charged
+    isospin_qed: Kaon valence light mass adjusted to up with degenerate light sea. Pion unchanged.
+      EM removed in tuning, no dynamical QED.
+    normalization: HISQ partially conserved current. Simultaneous fit using w0 and the experimental
+      charged pion constraint in Secs. II and III.
+    uncertainty_components:
+      - statistics_and_SVD_cut
+      - chiral_extrapolation
+      - continuum_extrapolation
+      - finite_volume
+      - w0_over_a
+      - experimental_pion_input
+      - light_mass_ratio
+    uncertainty_basis: reported_total
+    uncertainty_note: Use the reported uncertainty and the total in Table V, p. 8. Retain
+      the fit budget as a breakdown and exclude scale alternatives.
+    covariance_class: internal_fit
+    covariance_scope: Simultaneous fit in Sec. III.
+    rights:
+      status: unverified_for_intake
+      arxiv_notice: nonexclusive_distribution
+      licence: APS default
+      evidence: Crossref version-of-record link to http://link.aps.org/licenses/aps-default-license
+    classification: RIGHTS_BLOCKED
+    reason: The publisher record supplies the APS default licence. No approved reuse route
+      was established for the selected copy.
+  - publication_id: pub-etm-14e
+    arxiv: 1411.7908v2
+    doi: 10.1103/PhysRevD.91.054507
+    citation: N. Carrasco et al., Phys. Rev. D 91, 054507 (2015).
+    arxiv_pdf_sha256: fd98258f935382391ee845083199118ed22017bc4edba1ebf41b22299ab5e774
+    arxiv_locator: p. 11, Eq. (24)
+    flavor_content: N_f=2+1+1, unitary light sector and mixed-action strange/charm sector
+    scheme_scale: no renormalization scheme for the ratio, f_pi used for lattice scale, while
+      quoted quark masses use MSbar at 2 GeV
+    convention: charged
+    isospin_qed: Leading strong correction in pure QCD with QED off. Eq. (21) combines two
+      shift methods. Exclude the symmetric Eq. (10).
+    normalization: Maximal twist, p. 5, Eq. (5) uses the overlap from Eq. (4) without a separate
+      current renormalization. Eq. (23) is divided by experimental charged pion input, also
+      used for scale.
+    uncertainty_components:
+      - statistics_and_fit
+      - chiral
+      - discretization
+      - mass_renormalization
+      - finite_size
+      - pion_input
+      - kaon_strong_shift
+    uncertainty_basis: reported_total
+    uncertainty_note: Eq. (24) gives the combined error as well as its parts. Eq. (1) summarizes
+      the same result. The shared pion input must be tracked.
+    covariance_class: component_budget
+    covariance_scope: Eq. (24) and the analysis branches in Sec. 2.
+    rights:
+      status: unverified_for_intake
+      arxiv_notice: nonexclusive_distribution
+      licence: APS default
+      evidence: Crossref version-of-record link to http://link.aps.org/licenses/aps-default-license
+    classification: RIGHTS_BLOCKED
+    reason: The APS default record gives no verified project reuse basis for this copy.
+  - publication_id: pub-callat-20
+    arxiv: 2005.04795v3
+    doi: 10.1103/PhysRevD.102.034507
+    citation: N. Miller et al., Phys. Rev. D 102, 034507 (2020).
+    arxiv_pdf_sha256: 25404d22237c25f240ebac8644ca35c573494bb3ae7be11b770029aaf1c8ba0f
+    arxiv_locator: p. 2, Eq. (1.4), repeated on p. 18 in Sec. IV E
+    flavor_content: N_f=2+1+1 HISQ sea with Mobius domain-wall valence quarks
+    scheme_scale: no renormalization scheme for the dimensionless ratio, w0 supplies the dimensionless
+      lattice-spacing variable
+    convention: charged
+    isospin_qed: Authors include the estimated strong correction in pure QCD. Keep its NLO
+      and truncation treatment. Keep QED external. Exclude the symmetric Eq. (1.3) as a separate
+      input.
+    normalization: Domain-wall Ward-Takahashi identity with residual masses in Sec. II B,
+      Eq. (2.1). Form the decay-constant ratio, with w0 for the spacing variable.
+    uncertainty_components:
+      - statistics
+      - mass_extrapolation
+      - continuum
+      - infinite_volume
+      - physical_point
+      - model_selection
+      - strong_isospin
+    uncertainty_basis: reported_total
+    uncertainty_note: Select the authors’ combined line in Eq. (1.4). The first error on the
+      preceding line already combines Eq. (1.3). Preserve the strong correction separately
+      as lineage.
+    covariance_class: internal_bootstrap
+    covariance_scope: Table II, p. 6, describes bootstrap samples for internal quantities.
+      No ancillary dataset was ingested.
+    rights:
+      status: journal_cc_by
+      arxiv_notice: nonexclusive_distribution
+      edition_url: https://journals.aps.org/prd/pdf/10.1103/PhysRevD.102.034507
+      edition_sha256: 477f2ac9a30083810c9c9415c3ca8047aef3459eb433766a7999307ccc6ea525
+      edition_locator: p. 2, Eq. (1.4), repeated on p. 19
+      licence: https://creativecommons.org/licenses/by/4.0/
+      evidence: Journal first page and Crossref version-of-record metadata
+    classification: VALUE_SOURCE_ADMISSIBLE
+    reason: The journal copy carries attribution terms and the charged total is explicit.
+      Any use still requires the dependency and campaign decisions.
+  - publication_id: pub-etm-21
+    arxiv: 2104.06747v3
+    doi: 10.1103/PhysRevD.104.074520
+    citation: C. Alexandrou et al., Phys. Rev. D 104, 074520 (2021).
+    arxiv_pdf_sha256: 2047ce9dee373b2b002b63b9b50e4df57039f12a334a645e4788cd7c74e516a6
+    arxiv_locator: p. 28, Sec. V, Eq. (78), with charged Eq. (11) on p. 5
+    flavor_content: N_f=2+1+1 Wilson-clover twisted-mass sea and valence quarks
+    scheme_scale: no renormalization scheme for the ratio, isoQCD f_pi fixes the absolute
+      scale and gradient-flow scales transfer it
+    convention: iso_with_charged_variant
+    isospin_qed: Preferred lattice result is isoQCD in GRS. Eq. (11) applies an external prescription-dependent
+      strong correction. Keep the QED part separate.
+    normalization: Twisted-mass Ward identity for pion and kaon, Eqs. (16) and (68), pp. 8
+      and 24. Set scale with the isoQCD pion constant and flow scales.
+    uncertainty_components:
+      - statistics_and_fit
+      - systematic
+      - external_strong_correction
+    uncertainty_basis: unresolved
+    uncertainty_note: Eqs. (78) and (83) combine statistical and systematic errors for isoQCD.
+      Exclude the Eq. (79) cross-check. Do not transfer that budget to Eq. (11).
+    covariance_class: internal_fit
+    covariance_scope: Sec. V and Table IV concern the isoQCD fit.
+    rights:
+      status: journal_cc_by
+      arxiv_notice: nonexclusive_distribution
+      edition_url: https://journals.aps.org/prd/pdf/10.1103/PhysRevD.104.074520
+      edition_sha256: dfef6e2338960f48a65e71adc49a8b30059618fb5cc0accd2130e80cc67d2d89
+      edition_locator: p. 13, Eq. (78), with charged Eq. (11) on p. 3
+      licence: https://creativecommons.org/licenses/by/4.0/
+      evidence: Journal first page and Crossref version-of-record metadata
+    classification: VALUE_SOURCE_AMBIGUOUS
+    reason: Require a supported mapping of the charged uncertainty to the shared strong correction
+      and the same matching prescription.
+  - publication_id: pub-rbc-ukqcd-14b
+    arxiv: 1411.7017v2
+    doi: 10.1103/PhysRevD.93.074505
+    citation: T. Blum et al., Phys. Rev. D 93, 074505 (2016).
+    arxiv_pdf_sha256: d7ed79c889113462af8f62f016519d6a892751779b3b3564241079417f31d5b1
+    arxiv_locator: p. 67, Eq. (71), ChPTFV fit
+    flavor_content: N_f=2+1, degenerate light sea quarks plus strange
+    scheme_scale: no renormalization scheme for the ratio, m_pi, m_K, and m_Omega fix quark
+      masses and scale
+    convention: iso_only
+    isospin_qed: Degenerate light quarks, no QED. The common FLAG correction is external.
+      Eq. (72) refers to earlier work.
+    normalization: Nonperturbative domain-wall axial normalization with common factor in the
+      ratio. Tune with pion, kaon and Omega inputs in Secs. III C and IV.
+    uncertainty_components:
+      - statistical
+    uncertainty_basis: statistical_only
+    uncertainty_note: Eq. (71) quotes statistical errors. Retain the chiral and finite-volume
+      assessment as context. Never infer a vanishing systematic error.
+    covariance_class: internal_fit
+    covariance_scope: Table XVI compares correlated fit choices.
+    rights:
+      status: journal_cc_by
+      arxiv_notice: nonexclusive_distribution
+      edition_url: https://journals.aps.org/prd/pdf/10.1103/PhysRevD.93.074505
+      edition_sha256: 554bd6bbdd08018e034a3cf9b5741c2bcd378c00b44fba46a248540ca23dfc16
+      edition_locator: p. 36, Eq. (71), with Table XVI on p. 30
+      licence: https://creativecommons.org/licenses/by/3.0/
+      evidence: Journal first page and Crossref version-of-record metadata
+    classification: SEMANTICS_INCOMPATIBLE
+    reason: The primary result is isosymmetric and cannot populate the charged target.
+  - publication_id: pub-hpqcd-ukqcd-07
+    arxiv: 0706.1726v2
+    doi: 10.1103/PhysRevLett.100.062002
+    citation: E. Follana et al., Phys. Rev. Lett. 100, 062002 (2008).
+    arxiv_pdf_sha256: e622937fd9573837aeb7974eab2c38c164278e47ced163bf9de9a0149722dd70
+    arxiv_locator: p. 3, paragraph starting Fig. 2, inline ratio before the leptonic branching
+      discussion, Table II
+    flavor_content: N_f=2+1 asqtad sea with HISQ valence quarks
+    scheme_scale: no renormalization scheme for the dimensionless ratio, MILC r1-based scale
+      metadata used
+    convention: iso_only
+    isospin_qed: Light mass tuned with EM and up-down effects removed. Preserve the isosymmetric
+      classification of TASK-1055 and TASK-1080. No primary charged conversion verified.
+    normalization: HISQ PCAC relation on p. 2. Relative r1 scale tied to the Upsilon spectrum.
+    uncertainty_components:
+      - statistics
+      - scale
+      - continuum
+      - finite_volume
+      - light_mass_extrapolation
+      - strange_mass_evolution
+      - light_splitting_and_QED
+    uncertainty_basis: reported_total
+    uncertainty_note: Use only the direct ratio column and total of Table II. Exclude the
+      double ratio and CKM application.
+    covariance_class: component_budget
+    covariance_scope: Table II gives a budget.
+    rights:
+      status: unverified_for_intake
+      arxiv_notice: assumed_distribution
+      licence: APS default
+      evidence: Crossref version-of-record link to http://link.aps.org/licenses/aps-default-license
+    classification: SEMANTICS_INCOMPATIBLE
+    reason: A FLAG conversion cannot replace a charged primary result. The APS default record
+      is a separate reuse hold.
+  - publication_id: pub-milc-10
+    arxiv: 1012.0868v1
+    doi: 10.22323/1.105.0074
+    citation: A. Bazavov et al., PoS LATTICE2010, 074 (2010).
+    arxiv_pdf_sha256: 68b4cc252dc057d40205df381362a16dd2b3964e38b94d582079be37f1495f6d
+    arxiv_locator: p. 6, Sec. 3, first unnumbered display, direct ratio alongside the kaon
+      constant
+    flavor_content: N_f=2+1 asqtad sea and valence quarks
+    scheme_scale: No separate scheme for the ratio. After the initial r1 check the authors
+      use f_pi to set the scale and determine r1 for the reported results.
+    convention: uncertain
+    isospin_qed: TASK-1055 describes isosymmetric QCD. The short preliminary display does
+      not resolve the charged tuning and EM convention for this purpose.
+    normalization: Staggered PCAC per TASK-1055. Verify the current directly before use. Sec.
+      2, p. 5 switches from the initial r1 check to the pion input.
+    uncertainty_components:
+      - statistical
+      - systematic_upper
+      - systematic_lower
+      - alternative_chiral_fits
+    uncertainty_basis: unresolved
+    uncertainty_note: Sec. 3, pp. 6–7. Type A central choice, type B among variations. Keep
+      the asymmetric systematic. The exception for another quantity does not apply here.
+    covariance_class: internal_fit
+    covariance_scope: Sec. 2 low-mass fit uses internal covariance.
+    rights:
+      status: proceedings_nc_sa_hold
+      arxiv_notice: nonexclusive_distribution
+      edition_url: https://pos.sissa.it/105/074/pdf
+      edition_sha256: 07e1d34e47602534cf4181e03966ef3bbd0fc221bafb5656e9340706b0f39a21
+      edition_locator: p. 6, Sec. 3, first unnumbered display
+      licence: CC BY-NC-SA, version unspecified
+      evidence: First page of both copies. No version-of-record licence in Crossref.
+    classification: VALUE_SOURCE_AMBIGUOUS
+    reason: Preliminary convention and asymmetric total unresolved. The paper also bears noncommercial
+      and share-alike terms.
+  - publication_id: pub-bmw-10
+    arxiv: 1001.4692v1
+    doi: 10.1103/PhysRevD.81.054507
+    citation: S. Durr et al., Phys. Rev. D 81, 054507 (2010).
+    arxiv_pdf_sha256: a6276ee6cd83f3c3840c569817db523d70e25ca48c6918239bb36cfed6a7f14e
+    arxiv_locator: p. 10, Sec. 3, first ratio of Eq. (12)
+    flavor_content: N_f=2+1, degenerate light sea quarks plus strange
+    scheme_scale: no renormalization scheme for the ratio, mass-independent Xi scale with
+      Omega alternative
+    convention: iso_only
+    isospin_qed: Mass-degenerate light quarks, EM removed from physical inputs, no dynamical
+      QED. Exclude the inverse ratio and chiral-limit Eq. (13).
+    normalization: Unitary ratio, Xi scale with Omega alternative in Sec. 2.1. TASK-1055 lists
+      axial cancellation. TASK-1080 did not verify this lineage from its bounded source.
+    uncertainty_components:
+      - statistical
+      - systematic
+      - chiral_form
+      - pion_mass_range
+      - continuum
+      - excited_states
+      - scale
+      - finite_volume
+    uncertainty_basis: separate_parts
+    uncertainty_note: Sec. 2.5 and Table 2 on p. 12 decompose the systematic. Preserve statistical
+      and systematic errors separately.
+    covariance_class: component_budget
+    covariance_scope: Table 2 gives a breakdown.
+    rights:
+      status: unverified_for_intake
+      arxiv_notice: nonexclusive_distribution
+      licence: APS default
+      evidence: Crossref version-of-record link to http://link.aps.org/licenses/aps-default-license
+    classification: SEMANTICS_INCOMPATIBLE
+    reason: No primary charged result at this locator. No automatic correction or normalization
+      inference.
+  - publication_id: pub-bmw-16
+    arxiv: 1601.05998v2
+    doi: 10.1103/PhysRevD.95.054513
+    citation: S. Durr et al., Phys. Rev. D 95, 054513 (2017).
+    arxiv_pdf_sha256: dac1bd6d53b2c6c5c0f1939f8316e6c930ca9a96b40ff1982dc125d629162051
+    arxiv_locator: p. 15, Sec. 5, Eq. (19), based on Eq. (16) on p. 11
+    flavor_content: N_f=2+1, degenerate light sea quarks plus strange
+    scheme_scale: no renormalization scheme for the ratio, Omega sets mass-independent and
+      per-ensemble scales
+    convention: charged
+    isospin_qed: Use the authors’ charged phenomenology choice. Preserve the literature-based
+      strong correction and allowance in and around Eq. (18). EM is separate in Eq. (1).
+    normalization: The common axial factor cancels, Sec. 1, p. 2 after Eq. (1). Omega scale
+      in Secs. 2 and 3. Eq. (16) combines analysis choices. Never enter those as replicates.
+    uncertainty_components:
+      - statistical
+      - systematic
+      - fit_variation
+      - mass_and_volume_cuts
+      - scale
+      - discretization
+      - finite_volume
+      - strong_isospin
+    uncertainty_basis: reported_total
+    uncertainty_note: Eq. (19) reports the combined error. Preserve the strong correction
+      within the systematic and the Table 2 breakdown as context. Exclude alternative Eq.
+      (20).
+    covariance_class: component_budget
+    covariance_scope: Sec. 5 and Table 2 document analyses of the same data.
+    rights:
+      status: unverified_for_intake
+      arxiv_notice: nonexclusive_distribution
+      licence: APS default
+      evidence: Crossref version-of-record link to http://link.aps.org/licenses/aps-default-license
+    classification: RIGHTS_BLOCKED
+    reason: The APS default record does not establish an approved reuse basis for the pinned
+      source.
+  - publication_id: pub-qcdsf-ukqcd-16
+    arxiv: 1612.04798v1
+    doi: 10.1016/j.physletb.2017.02.018
+    citation: V. G. Bornyakov et al., Phys. Lett. B 767, 366-373 (2017).
+    arxiv_pdf_sha256: 1b1c4ade164c07c544b85d9340c9b17bd8e60a4e607accaebe802ce85ce729bd
+    arxiv_locator: p. 10, Eq. (20), with charged display on p. 11 immediately after Eq. (23)
+      before Sec. 6
+    flavor_content: N_f=2+1 nonperturbatively improved clover fermions
+    scheme_scale: no renormalization scheme for the final ratio, singlet quantities and previously
+      determined lattice spacings set the trajectory
+    convention: iso_with_charged_variant
+    isospin_qed: Mass-degenerate physical point. Sec. 5.2 uses a leading strong-breaking expansion
+      and external mass inputs with EM neglected. Eq. (23) itself is the correction.
+    normalization: Improved axial current, Eqs. (17)–(19), singlet normalization and Table
+      2. Common axial factor cancels with improvement terms retained.
+    uncertainty_components:
+      - statistical
+      - systematic
+      - axial_improvement
+      - flavour_expansion
+      - finite_volume
+      - physical_trajectory
+    uncertainty_basis: unresolved
+    uncertainty_note: Eq. (20) separates statistics and combined systematics. Appendix C describes
+      the systematic combination. The charged display retains two errors. The external mass
+      input is a dependency with no separate uncertainty label verified here.
+    covariance_class: component_budget
+    covariance_scope: Appendix C describes internal systematics.
+    rights:
+      status: journal_cc_by
+      arxiv_notice: nonexclusive_distribution
+      edition_url: https://digital.library.adelaide.edu.au/server/api/core/bitstreams/733bff01-b4ba-4583-a6a8-d295528c42c9/content
+      edition_sha256: e244735af6838ff3fe1d4e1e4f7624105ce340b4e5721c4747254dbd65aea71d
+      edition_locator: p. 6, Eq. (20), with charged display on p. 7 immediately after Eq.
+        (23)
+      licence: https://creativecommons.org/licenses/by/4.0/
+      evidence: Journal first page and Crossref version-of-record metadata
+    classification: VALUE_SOURCE_AMBIGUOUS
+    reason: The charged display lacks an unambiguous total with a documented shared-input
+      prescription. Do not construct one.
